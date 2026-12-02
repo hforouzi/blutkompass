@@ -13,3 +13,6 @@ const approvals=readFileSync('docs/APPROVALS.md','utf8');assert.match(approvals,
 test('media resources are local',()=>{
 assert.ok(existsSync('public/images/warnki.webp'));assert.ok(existsSync('public/images/favicon.webp'));
 });
+
+test('store badges render local branded icons and are not fake store links',()=>{const store=readFileSync('src/components/StoreLinks.astro','utf8');assert.match(store,/store-badge/);assert.match(store,/aria-disabled/);assert.ok(existsSync('public/images/stores/app-store.svg'));assert.ok(existsSync('public/images/stores/google-play.svg'));});
+test('hero is yellow and fills viewport width',()=>{const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero::before/);assert.match(css,/#ffce00/);});

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Home from '../components/Home.astro';
 import FAQ from '../components/FAQ.astro';
+import StoreLinks from '../components/StoreLinks.astro';
 import {copy,href,locales,pages,type Locale,type Page} from '../i18n';
 import {legalSections} from '../content/legal';
 export function getStaticPaths(){
@@ -18,7 +19,7 @@ page==='features'?<>
 </>:
 page==='download'?<>
 <section class="page-hero container"><p class="eyebrow">BlutKompass</p><h1>{t.pageNames[2]}</h1><p>{t.ctaText}</p></section>
-<section class="container download-panel"><img src="/images/warnki.webp" alt="Warnki" width="160" height="160" style="max-width:160px;margin:0 auto 15px"/><h2>{t.ctaTitle}</h2><p>{t.unavailable}</p><p>{t.medical}</p></section>
+<section class="container download-panel"><img src="/images/warnki.webp" alt="Warnki" width="160" height="160" style="max-width:160px;margin:0 auto 15px"/><h2>{t.ctaTitle}</h2><div class="download-page-stores"><StoreLinks locale={locale}/></div><p>{t.medical}</p></section>
 </>:
 page==='support'?<>
 <section class="page-hero container"><p class="eyebrow">BlutKompass · FAQ</p><h1>{t.supportTitle}</h1><p>{t.supportIntro}</p></section>

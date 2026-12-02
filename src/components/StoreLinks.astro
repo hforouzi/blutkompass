@@ -1,10 +1,31 @@
 ---
 import {copy,type Locale} from '../i18n';
 import {siteConfig} from '../config/site';
-interface Props{locale:Locale}
-const{locale}=Astro.props;const t=copy[locale];
-const icons=['/images/stores/app-store.svg','/images/stores/google-play.svg'];
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+const t=copy[locale];
+const platforms=[
+  {name:t.stores[0],url:siteConfig.appStoreUrl,icon:'/images/stores/app-store.svg',type:'app-store'},
+  {name:t.stores[1],url:siteConfig.googlePlayUrl,icon:'/images/stores/google-play.svg',type:'google-play'},
+];
+const overlines:Record<Locale,readonly [string,string]>={
+  de:['LADEN IM','JETZT BEI'],
+  en:['Download on the','GET IT ON'],
+  es:['Descargar en','DISPONIBLE EN'],
+};
 ---
-<div class="store-group"><div class="stores">{[siteConfig.appStoreUrl,siteConfig.googlePlayUrl].map((url,i)=> url?
-<a class="store" href={url} rel="noopener noreferrer"><img src={icons[i]} width="21" height="21" class="store-icon" alt="" aria-hidden="true"/><strong>{t.stores[i]}</strong></a>:
-<span class="store unavailable" aria-disabled="true"><img src={icons[i]} width="21" height="21" class="store-icon" alt="" aria-hidden="true"/><span><strong>{t.stores[i]}</strong><small>{t.unavailable}</small></span></span>)}</div></div>
+<div class="store-group">
+  <div class="stores">
+    {platforms.map((platform,i)=>platform.url?(
+      <a class="store-badge" data-platform={platform.type} href={platform.url} target="_blank" rel="noopener noreferrer" aria-label={platform.name}>
+        <img src={platform.icon} width="29" height="29" class="store-icon" alt="" aria-hidden="true"/>
+        <span class="store-copy"><span class="store-overline">{overlines[locale][i]}</span><strong class="store-name">{platform.name}</strong></span>
+      </a>
+    ):(
+      <span class="store-badge unavailable" data-platform={platform.type} role="group" aria-disabled="true" aria-label={platform.name+' · '+t.unavailable} title={t.unavailable}>
+        <img src={platform.icon} width="29" height="29" class="store-icon" alt="" aria-hidden="true"/>
+        <span class="store-copy"><span class="store-overline">{t.unavailable}</span><strong class="store-name">{platform.name}</strong></span>
+      </span>
+    ))}
+  </div>
+</div>

@@ -1276,3 +1276,138 @@ details p {
 .brand-ribbon{background:#fff9e9}.privacy-panel{background:#fff3cb}
 .store.unavailable{background:#fffdf6}
 @media(max-width:760px){.brand{width:auto;font-size:1.08rem}.brand img{width:40px;height:40px}}
+
+
+/* Warnke branding: full-bleed yellow hero, clear contrast and refined store badges */
+:root {
+  --brand-yellow: #ffce00;
+  --brand-black: #171717;
+  --brand-cream: #fff9e6;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 690px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: linear-gradient(132deg, #ffe15a 0%, #ffce00 49%, #f9bc00 100%);
+}
+.hero h1,
+.hero h1 span,
+.hero .eyebrow,
+.hero .eyebrow .status-dot,
+.hero .text-link,
+.hero .reassurance,
+.hero .hero-intro { color: var(--brand-black); }
+.hero .eyebrow .status-dot { background: var(--brand-black); box-shadow: 0 0 0 5px #17171718; }
+.hero .hero-intro { color: #3a3020; }
+.hero .primary {
+  background: var(--brand-black);
+  color: #fff;
+  box-shadow: 0 8px 22px #17171728;
+}
+.hero .primary:hover { background: #333; color: #fff; }
+.hero .text-link:hover { color: #3a3020; }
+.hero .art-orbit {
+  background: radial-gradient(circle, #fff8cc 0%, #fff8cc80 45%, transparent 72%);
+}
+.brand-ribbon { background: #191919; border-color: #191919; }
+.brand-ribbon span,
+.brand-ribbon svg { color: #ffde4f; }
+.download-panel {
+  background: linear-gradient(145deg, #ffdb38, #ffce00 60%, #f8bc06);
+  border: 1px solid #e8b500;
+  box-shadow: 0 20px 50px #c88f0016;
+}
+.download-panel h2,
+.download-panel p { color: var(--brand-black); }
+
+/* App Store and Google Play: recognizable iconography, matching dark badge styling. */
+.store-group { max-width: 100%; }
+.store-group .stores { gap: 12px; align-items: stretch; }
+.store-badge,
+.store-badge:link,
+.store-badge:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 192px;
+  min-height: 65px;
+  padding: 11px 17px;
+  border-radius: 15px;
+  border: 1px solid #111;
+  color: #fff;
+  background: #151515;
+  box-shadow: 0 8px 22px #17171724;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+a.store-badge:hover,
+a.store-badge:focus-visible {
+  color: #fff;
+  background: #292929;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px #17171733;
+}
+.store-badge .store-icon {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  filter: brightness(0) invert(1);
+}
+.store-badge[data-platform="google-play"] .store-icon { filter: none; }
+.store-badge .store-copy { display: flex; flex-direction: column; min-width: 0; gap: 3px; text-align: left; }
+.store-badge .store-overline {
+  color: #d7d7d7;
+  font-size: .64rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+.store-badge .store-name {
+  font-size: 1.02rem;
+  line-height: 1.1;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.store-badge.unavailable {
+  border: 1px solid #252525;
+  background: #222;
+  color: #fff;
+  cursor: default;
+  opacity: .9;
+  box-shadow: none;
+}
+.store-badge.unavailable .store-overline { color: #d7d7d7; }
+.store-badge.unavailable .store-name { color: white; }
+.store-badge.unavailable:hover { transform: none; }
+.download-panel .store-group,
+.download-page-stores .store-group { align-items: center; }
+.download-panel .store-group .stores,
+.download-page-stores .store-group .stores { justify-content: center; }
+.download-page-stores { margin: 20px auto 28px; }
+@media (max-width: 760px) {
+  .hero { min-height: 0; }
+  .hero::before { left: calc(50% - 50vw); }
+  .hero .hero-intro { max-width: 600px; }
+  .store-badge { min-width: 175px; min-height: 62px; padding: 10px 13px; }
+  .store-badge .store-icon { width: 26px; height: 26px; flex-basis: 26px; }
+}
+@media (max-width: 430px) {
+  .store-group .stores { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .store-badge { min-width: 0; width: 100%; gap: 8px; padding: 10px; }
+  .store-badge .store-name { font-size: .85rem; }
+  .store-badge .store-overline { font-size: .57rem; }
+  .store-badge .store-icon { width: 23px; height: 23px; flex-basis: 23px; }
+  .download-panel .store-group .stores { grid-template-columns: 1fr; max-width: 230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-badge { transition: none; }
+}
