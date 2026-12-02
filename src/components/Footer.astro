@@ -1,0 +1,12 @@
+---
+import {copy,href,locales,type Locale,type Page} from '../i18n';
+import StoreLinks from './StoreLinks.astro';
+interface Props{locale:Locale;page:Page}
+const{locale,page}=Astro.props;const t=copy[locale];
+---
+<footer class="site-footer"><div class="container footer-grid">
+<div><a href={href(locale)} class="brand"><img src="/images/favicon.webp" width="44" height="44" alt="" />BlutKompass</a><p>{t.footerText}</p><StoreLinks locale={locale}/></div>
+<div><h2>{t.footerProduct}</h2><a href={href(locale,'features')}>{t.pageNames[1]}</a><a href={href(locale,'download')}>{t.pageNames[2]}</a><a href={href(locale,'support')}>{t.pageNames[3]}</a></div>
+<div><h2>{t.footerLegal}</h2><a href={href(locale,'privacy')}>{t.pageNames[4]}</a><a href={href(locale,'impressum')}>{t.pageNames[5]}</a></div>
+<div><h2>{t.language}</h2>{locales.map(lang=><a href={href(lang,page)} lang={lang} hreflang={lang} aria-current={lang===locale?'true':undefined}>{({de:'Deutsch',en:'English',es:'Español'})[lang]}</a>)}</div>
+</div><div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} BlutKompass. {t.rights}</span><span>{t.medical}</span></div></footer>

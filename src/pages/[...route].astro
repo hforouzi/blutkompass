@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home from '../components/Home.astro';
+import FAQ from '../components/FAQ.astro';
+import {copy,href,locales,pages,type Locale,type Page} from '../i18n';
+import {legalSections} from '../content/legal';
+export function getStaticPaths(){
+ return locales.flatMap(locale=>pages.map(page=>({params:{route:[locale==='de'?'':locale,page].filter(Boolean).join('/')||undefined},props:{locale,page}})));
+}
+interface Props{locale:Locale;page:Page}
+const{locale,page}=Astro.props;const t=copy[locale];
+---
+<BaseLayout locale={locale} page={page}>
+{page===''?<Home locale={locale}/>:
+page==='features'?<>
+<section class="page-hero container"><p class="eyebrow">{t.featureKicker}</p><h1>{t.featureTitle}</h1><p>{t.featureIntro}</p></section>
+<section class="section container"><div class="feature-grid">{t.features.map((f,i)=><article class={`feature-card feature-${i}`}><span class="feature-number">0{i+1}</span><p class="card-category">{f[0]}</p><h2>{f[1]}</h2><p>{f[2]}</p></article>)}</div></section><FAQ locale={locale}/>
+</>:
+page==='download'?<>
+<section class="page-hero container"><p class="eyebrow">BlutKompass</p><h1>{t.pageNames[2]}</h1><p>{t.ctaText}</p></section>
+<section class="container download-panel"><img src="/images/warnki.webp" alt="Warnki" width="160" height="160" style="max-width:160px;margin:0 auto 15px"/><h2>{t.ctaTitle}</h2><p>{t.unavailable}</p><p>{t.medical}</p></section>
+</>:
+page==='support'?<>
+<section class="page-hero container"><p class="eyebrow">BlutKompass · FAQ</p><h1>{t.supportTitle}</h1><p>{t.supportIntro}</p></section>
+<section class="container legal-page"><aside class="draft-notice"><strong>{t.draft}</strong><p>{t.contactMissing}</p></aside>{t.faq.map(([q,a])=><section><h2>{q}</h2><p>{a}</p></section>)}</section>
+</>:
+<article class="container legal-page"><header><p class="eyebrow">BlutKompass · {t.footerLegal}</p><h1>{t.pageNames[pages.indexOf(page)]}</h1></header><aside class="draft-notice"><strong>{t.draft}</strong><p>{t.draftText}</p></aside>
+{legalSections(locale,page).map(([title,text])=><section><h2>{title}</h2><p>{text}</p></section>)}
+<p class="small-note">{t.medical}</p>
+</article>}
+</BaseLayout>

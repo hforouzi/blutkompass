@@ -1,6 +1,7 @@
-# Approval status
+# Publication approvals
 
 LEGAL_APPROVED: NO
 PRIVACY_TECHNICAL_AUDIT: NO
+PRODUCTION_APPROVED: NO
 
-Do not change these flags without completing legal review and a technical audit of the mobile app's real health-data flows, retention, AI vendors, third parties, server logging and medical disclaimers. The current legal pages are draft placeholders.
+These flags may only change after source-grounded review of operator details and real app data flows, consent, AI providers, YouTube, retention, DSGVO and medical claims.

@@ -1,0 +1,10 @@
+---
+import {copy,type Locale} from '../i18n';
+import {siteConfig} from '../config/site';
+interface Props{locale:Locale}
+const{locale}=Astro.props;const t=copy[locale];
+const icons=['/images/stores/app-store.svg','/images/stores/google-play.svg'];
+---
+<div class="store-group"><div class="stores">{[siteConfig.appStoreUrl,siteConfig.googlePlayUrl].map((url,i)=> url?
+<a class="store" href={url} rel="noopener noreferrer"><img src={icons[i]} width="21" height="21" class="store-icon" alt="" aria-hidden="true"/><strong>{t.stores[i]}</strong></a>:
+<span class="store unavailable" aria-disabled="true"><img src={icons[i]} width="21" height="21" class="store-icon" alt="" aria-hidden="true"/><span><strong>{t.stores[i]}</strong><small>{t.unavailable}</small></span></span>)}</div></div>
