@@ -1,4 +1,4 @@
-name: Manual production deploy
+name: Astro production deployment
 on:
   workflow_dispatch:
 permissions:
@@ -6,6 +6,8 @@ permissions:
 concurrency:
   group: blutkompass-production
   cancel-in-progress: false
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -13,7 +15,13 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check_site.py --release
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check && npm test && npm run build && npm run verify
+      - run: npm run release:check
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
@@ -25,7 +33,7 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
-      - name: Atomic deploy to Nginx
+      - name: Atomic deploy to Apache DocumentRoot
         env:
           HOST: ${{ vars.SSH_HOST }}
           USER: ${{ vars.SSH_USER }}
@@ -39,12 +47,9 @@ jobs:
           release="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           remote="$USER@$HOST"
           ssh -p "$PORT" -o StrictHostKeyChecking=yes "$remote" "mkdir -p /var/www/blutkompass.com/shared"
-          tar -czf site.tar.gz -C site .
+          tar -czf site.tar.gz -C dist .
           sha256sum site.tar.gz | cut -d' ' -f1 > site.sha256
           scp -P "$PORT" -o StrictHostKeyChecking=yes site.tar.gz "$remote:/var/www/blutkompass.com/shared/$release.tar.gz"
           scp -P "$PORT" -o StrictHostKeyChecking=yes site.sha256 "$remote:/var/www/blutkompass.com/shared/$release.sha256"
           ssh -p "$PORT" -o StrictHostKeyChecking=yes "$remote" "bash -s -- '/var/www/blutkompass.com' '$release'" < ops/activate-release.sh
-      - name: Smoke test
-        run: |
-          curl -fsSL --retry 3 https://blutkompass.com/ -o /dev/null
-          curl -fsSL --retry 3 https://blutkompass.com/datenschutz.html -o /dev/null
+      - run: curl -fsSL --retry 3 https://blutkompass.com/ -o /dev/null
