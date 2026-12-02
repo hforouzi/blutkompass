@@ -1,0 +1,50 @@
+name: Manual production deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blutkompass-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_site.py --release
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Atomic deploy to Nginx
+        env:
+          HOST: ${{ vars.SSH_HOST }}
+          USER: ${{ vars.SSH_USER }}
+          PORT: ${{ vars.SSH_PORT }}
+        run: |
+          set -euo pipefail
+          [[ "${HOST:-}" =~ ^[a-zA-Z0-9.-]+$ ]]
+          [[ "${USER:-}" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]]
+          PORT="${PORT:-22}"
+          [[ "$PORT" =~ ^[0-9]+$ ]]
+          release="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          remote="$USER@$HOST"
+          ssh -p "$PORT" -o StrictHostKeyChecking=yes "$remote" "mkdir -p /var/www/blutkompass.com/shared"
+          tar -czf site.tar.gz -C site .
+          sha256sum site.tar.gz | cut -d' ' -f1 > site.sha256
+          scp -P "$PORT" -o StrictHostKeyChecking=yes site.tar.gz "$remote:/var/www/blutkompass.com/shared/$release.tar.gz"
+          scp -P "$PORT" -o StrictHostKeyChecking=yes site.sha256 "$remote:/var/www/blutkompass.com/shared/$release.sha256"
+          ssh -p "$PORT" -o StrictHostKeyChecking=yes "$remote" "bash -s -- '/var/www/blutkompass.com' '$release'" < ops/activate-release.sh
+      - name: Smoke test
+        run: |
+          curl -fsSL --retry 3 https://blutkompass.com/ -o /dev/null
+          curl -fsSL --retry 3 https://blutkompass.com/datenschutz.html -o /dev/null
