@@ -15,13 +15,11 @@ const de={
  ribbon:['Laborwerte verstehen','Einfach und mobil','Wissen für das Arztgespräch'],
  featureKicker:'Einfach. Verständlich. Mobil.',featureTitle:'Alles Wichtige zu deinem Laborbericht.',
  featureIntro:'BlutKompass unterstützt dich bei der Einordnung medizinischer Begriffe – ohne ärztliche Beratung zu ersetzen.',
+
  features:[
- ['Bericht','Laborbericht hinzufügen','Fotografiere einen Bericht oder wähle ein Bild beziehungsweise PDF aus.'],
- ['KI-Erklärung','Kompliziertes verständlich machen','Erhalte verständliche Erklärungen zu erkannten Laborparametern. KI kann sich irren.'],
- ['Laborwerte','Werte übersichtlich aufbereiten','Sieh Laborparameter strukturiert und bereite Fragen für medizinisches Fachpersonal vor.'],
- ['Verständnis','Mehr Sicherheit im Gespräch','Lerne allgemeine Begriffe kennen, ohne individuelle Diagnosen zu erhalten.'],
- ['Warnki','Freundlich begleitet','Warnki begleitet dich durch die App und hilft dir beim Einstieg.'],
- ['Verantwortung','Gesundheit bewusst angehen','Bei Auffälligkeiten, Symptomen oder Fragen wende dich an qualifiziertes Fachpersonal.']
+ ['Foto','Blutwerte hochladen oder abfotografieren','Lade deinen Laborbericht als Foto oder PDF hoch oder fotografiere ihn direkt ab.'],
+ ['Stethoskop','Erläuterung erhalten','Erhalte verständliche, KI-gestützte Erläuterungen zu deinen Blutwerten. Die Ergebnisse ersetzen keine ärztliche Beratung.'],
+ ['Dose','Sinnvolle Supplementierungs-Tipps erhalten','Erhalte Hinweise auf mögliche Nahrungsergänzungen. Ob diese für dich sinnvoll sind, sollte medizinisch geprüft werden.']
  ],
  howKicker:'So funktioniert es',howTitle:'Drei Schritte. Mehr Überblick.',
  steps:[['Bericht auswählen','Foto aufnehmen oder ein Bild bzw. PDF auswählen.'],['Werte erklären lassen','Erkannte Werte werden mit KI-Unterstützung verständlich beschrieben.'],['Gut vorbereitet sein','Nutze die Erklärungen als Ausgangspunkt für Fragen an medizinisches Fachpersonal.']],
@@ -49,7 +47,12 @@ const en:Translations={
  eyebrow:'BlutKompass · Warnke Vitalstoffe',hero:['Your blood results.','Clearly explained.'],intro:'Understand your laboratory report with clear AI-assisted explanations of your values.',explore:'Explore features',reassurance:'Information, not diagnosis. Your health deserves clarity.',
  artwork:'Original Warnki brand illustration · not an app screenshot',ribbon:['Understand lab values','Simple and mobile','Prepare questions'],
  featureKicker:'Simple. Clear. Mobile.',featureTitle:'Helpful context for your laboratory report.',featureIntro:'Explore medical terms more easily. This is not a substitute for clinical advice.',
- features:[['Report','Add a laboratory report','Take a photo or select an image or PDF.'],['AI explanations','Understand complex terms','Get accessible explanations. AI can make mistakes.'],['Lab values','A clearer overview','Review recognized values and prepare questions.'],['Knowledge','Prepare to talk to a professional','Learn terminology without receiving a diagnosis.'],['Warnki','A friendly guide','Warnki helps you navigate the app.'],['Responsibility','Health comes first','Consult a qualified professional about symptoms or concerns.']],
+
+ features:[
+ ['Photo','Upload or photograph blood test results','Upload a photo or PDF of your laboratory report, or take a picture directly.'],
+ ['Stethoscope','Receive an explanation','Get clear AI-assisted explanations of your blood test values, not a medical diagnosis.'],
+ ['Supplement bottle','Get sensible supplementation tips','Explore possible supplement considerations, subject to medical review.']
+ ],
  howKicker:'How it works',howTitle:'Three steps. More clarity.',steps:[['Choose a report','Take a photo or choose an image or PDF.'],['Read explanations','Recognized values receive AI-assisted explanations.'],['Prepare your questions','Discuss questions with medical professionals.']],
  privacyKicker:'Your data matters',privacyTitle:'Transparency about privacy.',privacyText:'Lab reports may contain sensitive health data. We explain data practices and outstanding review items.',
  privacyItems:['No laboratory analysis on this information website','No advertising or analytics scripts on this website','Health data in the app require extra protections'],privacyLink:'Read privacy information',
@@ -70,7 +73,12 @@ const es:Translations={
  eyebrow:'BlutKompass · Warnke Vitalstoffe',hero:['Tus análisis.','Explicados con claridad.'],intro:'Comprende mejor tu informe de laboratorio con explicaciones accesibles asistidas por IA.',explore:'Ver funciones',reassurance:'Información, no diagnóstico. Tu salud merece claridad.',
  artwork:'Ilustración original de Warnki · no es una captura',ribbon:['Comprende los valores','Sencillo y móvil','Prepara preguntas'],
  featureKicker:'Sencillo. Claro. Móvil.',featureTitle:'Información útil sobre tu informe.',featureIntro:'Comprende términos médicos sin sustituir el consejo profesional.',
- features:[['Informe','Añade tu informe','Fotografía o selecciona una imagen o PDF.'],['IA','Explicaciones comprensibles','Explicaciones asistidas por IA que pueden contener errores.'],['Valores','Una vista ordenada','Consulta los valores reconocidos.'],['Conocimiento','Prepárate para hablar con profesionales','Entiende términos sin diagnósticos.'],['Warnki','Un guía amable','Warnki te acompaña por la app.'],['Responsabilidad','Cuida tu salud','Consulta a profesionales por síntomas o dudas.']],
+
+ features:[
+ ['Foto','Subir o fotografiar análisis de sangre','Sube una foto o PDF del informe o haz una fotografía directamente.'],
+ ['Estetoscopio','Recibir una explicación','Obtén explicaciones claras de tus valores con ayuda de IA. No sustituyen la atención médica.'],
+ ['Envase','Recibir consejos útiles sobre suplementos','Consulta posibles consideraciones sobre suplementos y revísalas con profesionales sanitarios.']
+ ],
  howKicker:'Cómo funciona',howTitle:'Tres pasos para comprender.',steps:[['Elige un informe','Toma una foto o selecciona un archivo.'],['Lee las explicaciones','Explicaciones asistidas por IA.'],['Prepara preguntas','Consulta a profesionales sanitarios.']],
  privacyKicker:'Tus datos importan',privacyTitle:'Información clara sobre privacidad.',privacyText:'Los informes pueden contener datos sensibles. Explicamos el tratamiento y los asuntos pendientes.',
  privacyItems:['Este sitio informativo no analiza informes','Este sitio no incluye scripts de publicidad ni analítica','Los datos sanitarios requieren protección adicional'],privacyLink:'Ver privacidad',

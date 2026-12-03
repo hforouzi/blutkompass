@@ -16,3 +16,12 @@ assert.ok(existsSync('public/images/warnki.webp'));assert.ok(existsSync('public/
 
 test('store badges render local branded icons and are not fake store links',()=>{const store=readFileSync('src/components/StoreLinks.astro','utf8');assert.match(store,/store-badge/);assert.match(store,/aria-disabled/);assert.ok(existsSync('public/images/stores/app-store.svg'));assert.ok(existsSync('public/images/stores/google-play.svg'));});
 test('hero is yellow and fills viewport width',()=>{const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero::before/);assert.match(css,/#ffce00/);});
+
+test('three requested German feature titles and matching photo, stethoscope, bottle icons',()=>{
+const i18n=readFileSync('src/i18n/index.ts','utf8');
+for(const title of ['Blutwerte hochladen oder abfotografieren','Erläuterung erhalten','Sinnvolle Supplementierungs-Tipps erhalten']) assert.ok(i18n.includes(title));
+const home=readFileSync('src/components/Home.astro','utf8');
+assert.match(home,/const icons=\[Camera,Stethoscope,PillBottle\]/);
+const routes=readFileSync('src/pages/[...route].astro','utf8');
+assert.match(routes,/featureIcons=\[Camera,Stethoscope,PillBottle\]/);
+});
