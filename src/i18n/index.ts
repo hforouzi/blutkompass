@@ -9,7 +9,7 @@ const de={
  descriptions:['BlutKompass erklärt Laborwerte verständlich. Entdecke die App von Warnke Vitalstoffe.','BlutKompass: Laborberichte, KI-gestützte Erläuterungen und medizinische Hinweise.','BlutKompass für iOS und Android: offizielle Store-Links nach öffentlicher Freigabe.','Hilfe und Fragen zu BlutKompass.','Datenschutzhinweise für Website und BlutKompass App. Entwurf zur Prüfung.','Rechtliche Anbieterangaben zu BlutKompass. Entwurf.'],
  skip:'Zum Inhalt springen',menu:'Menü',close:'Menü schließen',language:'Sprache',download:'App entdecken',
  eyebrow:'BlutKompass · Warnke Vitalstoffe',hero:['Deine Blutwerte.','Einfach erklärt.'],
- intro:'Laborberichte verstehen statt rätseln: BlutKompass unterstützt dich mit verständlichen, KI-gestützten Erklärungen zu deinen Werten.',
+ intro:"BlutKompass – Deine kostenlose und DSGVO-konforme Gesundheits-App für verständliche Laborwerte und sinnvolle Ergänzungen, ganz ohne Datenspeicher: \n\nDeine Blutwerte. Dein Wissen. Dein Überblick. \n\n1. Laborwerte fotografieren oder hochladen.\n\n2. Verständliche Erklärungen erhalten.\n\n3. Individuelle Supplementierungstipps bekommen.\n\nEinfach, schnell, sinnvoll und DSGVO-konform.  Alles Made in Germany.",
  explore:'Funktionen entdecken',reassurance:'Information statt Diagnose. Deine Gesundheit verdient Klarheit.',
  artwork:'Originale Warnki-Markenillustration · kein App-Screenshot',
  ribbon:['Laborwerte verstehen','Einfach und mobil','Wissen für das Arztgespräch'],

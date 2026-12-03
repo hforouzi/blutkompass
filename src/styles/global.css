@@ -1411,3 +1411,7 @@ a.store-badge:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .store-badge { transition: none; }
 }
+
+/* Preserve exact user-supplied German hero text, line breaks and numbered lines. */
+.hero-intro { white-space: pre-line; max-width: 680px; font-size: clamp(.92rem, 1.07vw, 1.02rem); line-height: 1.56; }
+@media (min-width: 1101px) { .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }

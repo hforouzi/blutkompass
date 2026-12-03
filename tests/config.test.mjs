@@ -25,3 +25,11 @@ assert.match(home,/const icons=\[Camera,Stethoscope,PillBottle\]/);
 const routes=readFileSync('src/pages/[...route].astro','utf8');
 assert.match(routes,/featureIcons=\[Camera,Stethoscope,PillBottle\]/);
 });
+
+test('German hero marketing copy is verbatim and preserves linebreaks',()=>{
+const s=readFileSync('src/i18n/index.ts','utf8');
+assert.ok(s.includes('BlutKompass – Deine kostenlose und DSGVO-konforme Gesundheits-App'));
+assert.ok(s.includes('Individuelle Supplementierungstipps bekommen.'));
+assert.ok(s.includes('Alles Made in Germany.'));
+const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero-intro\s*\{\s*white-space:\s*pre-line/);
+});
