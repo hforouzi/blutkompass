@@ -33,3 +33,10 @@ assert.ok(s.includes('Individuelle Supplementierungstipps bekommen.'));
 assert.ok(s.includes('Alles Made in Germany.'));
 const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero-intro\s*\{\s*white-space:\s*pre-line/);
 });
+
+test('hero introduction supports strong tags and markdown bold safely',()=>{
+ const home=readFileSync('src/components/Home.astro','utf8');
+ assert.match(home,/introParts=t\.intro\.split/);
+ assert.match(home,/<strong>\{boldContent\(part\)\}<\/strong>/);
+ assert.doesNotMatch(home,/set:html|innerHTML/);
+});
