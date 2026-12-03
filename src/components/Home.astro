@@ -1,11 +1,11 @@
 ---
-import {ArrowRight,FileImage,BrainCircuit,FlaskConical,BookOpen,Smile,ShieldCheck,Check,CircleCheck,HeartPulse} from '@lucide/astro';
+import {ArrowRight,Camera,Stethoscope,PillBottle,ShieldCheck,Check,CircleCheck,HeartPulse} from '@lucide/astro';
 import {copy,href,type Locale} from '../i18n';
 import StoreLinks from './StoreLinks.astro';
 import FAQ from './FAQ.astro';
 interface Props{locale:Locale}
 const{locale}=Astro.props;const t=copy[locale];
-const icons=[FileImage,BrainCircuit,FlaskConical,BookOpen,Smile,ShieldCheck];
+const icons=[Camera,Stethoscope,PillBottle];
 ---
 <section class="hero container" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="BlutKompass"/><meta itemprop="applicationCategory" content="HealthApplication"/>
 <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span>{t.eyebrow}</p><h1>{t.hero[0]}<br/><span>{t.hero[1]}</span></h1><p class="hero-intro">{t.intro}</p>

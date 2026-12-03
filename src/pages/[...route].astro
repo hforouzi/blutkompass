@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Home from '../components/Home.astro';
 import FAQ from '../components/FAQ.astro';
 import StoreLinks from '../components/StoreLinks.astro';
+import {Camera,Stethoscope,PillBottle} from '@lucide/astro';
 import {copy,href,locales,pages,type Locale,type Page} from '../i18n';
 import {legalSections} from '../content/legal';
 export function getStaticPaths(){
@@ -10,12 +11,13 @@ export function getStaticPaths(){
 }
 interface Props{locale:Locale;page:Page}
 const{locale,page}=Astro.props;const t=copy[locale];
+const featureIcons=[Camera,Stethoscope,PillBottle];
 ---
 <BaseLayout locale={locale} page={page}>
 {page===''?<Home locale={locale}/>:
 page==='features'?<>
 <section class="page-hero container"><p class="eyebrow">{t.featureKicker}</p><h1>{t.featureTitle}</h1><p>{t.featureIntro}</p></section>
-<section class="section container"><div class="feature-grid">{t.features.map((f,i)=><article class={`feature-card feature-${i}`}><span class="feature-number">0{i+1}</span><p class="card-category">{f[0]}</p><h2>{f[1]}</h2><p>{f[2]}</p></article>)}</div></section><FAQ locale={locale}/>
+<section class="section container"><div class="feature-grid">{t.features.map((f,i)=>{const Icon=featureIcons[i]!;return <article class={`feature-card feature-${i}`}><div class="card-top"><span class="icon"><Icon size={25}/></span><span class="feature-number">0{i+1}</span></div><p class="card-category">{f[0]}</p><h2>{f[1]}</h2><p>{f[2]}</p></article>})}</div></section><FAQ locale={locale}/>
 </>:
 page==='download'?<>
 <section class="page-hero container"><p class="eyebrow">BlutKompass</p><h1>{t.pageNames[2]}</h1><p>{t.ctaText}</p></section>
