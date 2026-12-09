@@ -1415,3 +1415,86 @@ a.store-badge:focus-visible {
 /* Preserve exact user-supplied German hero text, line breaks and numbered lines. */
 .hero-intro { white-space: pre-line; max-width: 680px; font-size: clamp(.92rem, 1.07vw, 1.02rem); line-height: 1.56; }
 @media (min-width: 1101px) { .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
+
+/* Legal information pages: clear document hierarchy, consistent spacing and scan-friendly cards. */
+.legal-document {
+  max-width: 1030px;
+  padding-block: clamp(44px, 6vw, 88px) 100px;
+}
+.legal-document-header {
+  padding-bottom: 12px;
+}
+.legal-document-header .eyebrow {
+  margin-bottom: 12px;
+}
+.legal-document-header h1 {
+  font-size: clamp(2.6rem, 6vw, 4.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.legal-document > .draft-notice {
+  margin: 28px 0 34px;
+  padding: 18px 22px;
+  border-radius: 12px;
+}
+.legal-sections {
+  display: grid;
+  gap: 16px;
+}
+.legal-document .legal-section {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  background: #fff;
+  border: 1px solid #eee6d4;
+  border-radius: 17px;
+  padding: 27px 30px;
+  margin: 0;
+  box-shadow: 0 7px 28px rgba(34, 28, 12, 0.035);
+}
+.legal-section-marker {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  color: #76520e;
+  background: #fff3bb;
+  font-size: .86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.legal-document .legal-section h2 {
+  font-size: clamp(1.05rem, 1.6vw, 1.32rem);
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  margin: 0 0 12px;
+  color: #251e10;
+}
+.legal-document .legal-section p {
+  margin: 0;
+  color: #544c41;
+  font-size: clamp(.88rem, 1.05vw, .96rem);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.legal-document-footer {
+  margin-top: 32px;
+  padding: 20px 4px 0;
+  border-top: 1px solid #eee6d4;
+}
+@media (max-width: 760px) {
+  .legal-document { padding-block: 34px 65px; }
+  .legal-document > .draft-notice { margin: 20px 0 24px; }
+  .legal-sections { gap: 12px; }
+  .legal-document .legal-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 21px 19px;
+    border-radius: 13px;
+  }
+  .legal-section-marker { width: 36px; height: 36px; border-radius: 10px; font-size: .76rem; }
+  .legal-document .legal-section h2 { margin-bottom: 9px; }
+  .legal-document .legal-section p { line-height: 1.75; }
+}

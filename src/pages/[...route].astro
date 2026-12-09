@@ -27,8 +27,11 @@ page==='support'?<>
 <section class="page-hero container"><p class="eyebrow">BlutKompass · FAQ</p><h1>{t.supportTitle}</h1><p>{t.supportIntro}</p></section>
 <section class="container legal-page"><aside class="draft-notice"><strong>{t.draft}</strong><p>{t.contactMissing}</p></aside>{t.faq.map(([q,a])=><section><h2>{q}</h2><p>{a}</p></section>)}</section>
 </>:
-<article class="container legal-page"><header><p class="eyebrow">BlutKompass · {t.footerLegal}</p><h1>{t.pageNames[pages.indexOf(page)]}</h1></header><aside class="draft-notice"><strong>{t.draft}</strong><p>{t.draftText}</p></aside>
-{legalSections(locale,page).map(([title,text])=><section><h2>{title}</h2><p>{text}</p></section>)}
-<p class="small-note">{t.medical}</p>
+<article class="container legal-page legal-document"><header class="legal-document-header"><p class="eyebrow">BlutKompass · {t.footerLegal}</p><h1>{t.pageNames[pages.indexOf(page)]}</h1></header>
+<aside class="draft-notice" role="note"><strong>{t.draft}</strong><p>{t.draftText}</p></aside>
+<div class="legal-sections">
+{legalSections(locale,page).map(([title,text],i)=><section class="legal-section"><div class="legal-section-marker" aria-hidden="true">{String(i+1).padStart(2,'0')}</div><div class="legal-section-body"><h2>{title}</h2><p>{text}</p></div></section>)}
+</div>
+<p class="small-note legal-document-footer">{t.medical}</p>
 </article>}
 </BaseLayout>
