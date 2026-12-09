@@ -8,8 +8,8 @@ These flags may only change after source-grounded review of operator details and
 
 ## Apple App Review Build 4 / PR #6 — facts requiring verification
 
-- Legal controller and full contact address, representative, register information, and DPO where applicable.
-- Confirm deployed AI provider identities, processors/subprocessors, regions, cross-border transfers, contracts, retention and training policy.
+- Operator supplied company details: Warnke Vitalstoffe GmbH, Rheinische Allee 4, 50858 Köln; Jutta Warnke; info@warnke.de; HRB 7076 Amtsgericht Wetzlar, VAT DE307440820. Verify register entry, telephone obligation, DPO applicability and whether this entity is actual controller before legal sign-off.
+- Operator states the app uses Lovable AI. Verify real downstream model providers (do not assume OpenAI/Azure access), processors/subprocessors, regions, cross-border transfers, contracts, retention and training policy. Reconcile iOS consent text currently naming additional AI vendors.
 - Check Lovable workspace AI/request logging: report indicates possible retention up to 180 days, configuration not verified.
 - Confirm OpenAI contractual retention (report says up to 30 days), Azure retention and subprocessors; avoid presenting estimates as guaranteed.
 - Check database historical records, backups and deletion process.
