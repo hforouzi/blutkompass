@@ -51,3 +51,9 @@ const copy=readFileSync('src/i18n/index.ts','utf8');
 const de=copy.slice(copy.indexOf('const de={'),copy.indexOf('const en:Translations='));
 assert.doesNotMatch(de,/DSGVO-konform|ganz ohne Datenspeicher|Alles Made in Germany/);
 });
+
+test('operator information is present across all legal locales without claiming AI subcontractors verified',()=>{
+const s=readFileSync('src/content/legal.ts','utf8');
+for(const v of ['Warnke Vitalstoffe GmbH','Rheinische Allee 4','50858','info@warnke.de','HRB 7076','DE307440820','Jutta Warnke','Lovable AI'])assert.ok(s.includes(v),v);
+assert.ok(s.includes('Ob und welche nachgelagerten Modellanbieter'));
+});
