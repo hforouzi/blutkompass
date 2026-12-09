@@ -26,11 +26,11 @@ const routes=readFileSync('src/pages/[...route].astro','utf8');
 assert.match(routes,/featureIcons=\[Camera,Stethoscope,PillBottle\]/);
 });
 
-test('German hero marketing copy is verbatim and preserves linebreaks',()=>{
+test('German hero copy keeps numbered steps and linebreaks without unverified claims',()=>{
 const s=readFileSync('src/i18n/index.ts','utf8');
-assert.ok(s.includes('BlutKompass – Deine kostenlose und DSGVO-konforme Gesundheits-App'));
+assert.ok(s.includes('BlutKompass – Deine Gesundheits-App für verständliche Laborwerte'));
 assert.ok(s.includes('Individuelle Supplementierungstipps bekommen.'));
-assert.ok(s.includes('Alles Made in Germany.'));
+assert.ok(s.includes('Medizinische Entscheidungen bitte mit einer Ärztin oder einem Arzt besprechen.'));
 const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero-intro\s*\{\s*white-space:\s*pre-line/);
 });
 
@@ -39,4 +39,15 @@ test('hero introduction supports strong tags and markdown bold safely',()=>{
  assert.match(home,/introParts=t\.intro\.split/);
  assert.match(home,/<strong>\{boldContent\(part\)\}<\/strong>/);
  assert.doesNotMatch(home,/set:html|innerHTML/);
+});
+
+test('privacy policy explicitly discloses reported AI vendors and unknown retention rather than promising zero storage',()=>{
+const legal=readFileSync('src/content/legal.ts','utf8');
+for(const name of ['Lovable','OpenAI','Microsoft Azure AI Foundry','180 Tagen','30 Tage','Zustimmen / Ablehnen']) assert.ok(legal.includes(name),name);
+assert.ok(legal.includes('nicht die abschließend rechtlich freigegebene'));
+});
+test('German marketing must not claim verified GDPR compliance or zero storage',()=>{
+const copy=readFileSync('src/i18n/index.ts','utf8');
+const de=copy.slice(copy.indexOf('const de={'),copy.indexOf('const en:Translations='));
+assert.doesNotMatch(de,/DSGVO-konform|ganz ohne Datenspeicher|Alles Made in Germany/);
 });
