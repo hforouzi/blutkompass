@@ -57,3 +57,16 @@ const s=readFileSync('src/content/legal.ts','utf8');
 for(const v of ['Warnke Vitalstoffe GmbH','Rheinische Allee 4','50858','info@warnke.de','HRB 7076','DE307440820','Jutta Warnke','Lovable AI'])assert.ok(s.includes(v),v);
 assert.ok(s.includes('Ob und welche nachgelagerten Modellanbieter'));
 });
+
+test('legal pages have accessible structured cards without changing legal section text',()=>{
+ const route=readFileSync('src/pages/[...route].astro','utf8');
+ const css=readFileSync('src/styles/global.css','utf8');
+ assert.match(route,/class="container legal-page legal-document"/);
+ assert.match(route,/class="legal-sections"/);
+ assert.match(route,/class="legal-section"/);
+ assert.match(route,/aria-hidden="true"/);
+ assert.match(route,/\{title\}/);
+ assert.match(route,/\{text\}/);
+ assert.match(css,/\.legal-document \.legal-section/);
+ assert.match(css,/@media \(max-width: 760px\)/);
+});
