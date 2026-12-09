@@ -40,3 +40,14 @@ test('hero introduction supports strong tags and markdown bold safely',()=>{
  assert.match(home,/<strong>\{boldContent\(part\)\}<\/strong>/);
  assert.doesNotMatch(home,/set:html|innerHTML/);
 });
+
+test('privacy policy explicitly discloses reported AI vendors and unknown retention rather than promising zero storage',()=>{
+const legal=readFileSync('src/content/legal.ts','utf8');
+for(const name of ['Lovable','OpenAI','Microsoft Azure AI Foundry','180 Tagen','30 Tage','Zustimmen / Ablehnen']) assert.ok(legal.includes(name),name);
+assert.ok(legal.includes('nicht die abschließend rechtlich freigegebene'));
+});
+test('German marketing must not claim verified GDPR compliance or zero storage',()=>{
+const copy=readFileSync('src/i18n/index.ts','utf8');
+const de=copy.slice(copy.indexOf('const de={'),copy.indexOf('const en:Translations='));
+assert.doesNotMatch(de,/DSGVO-konform|ganz ohne Datenspeicher|Alles Made in Germany/);
+});
