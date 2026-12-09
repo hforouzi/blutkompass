@@ -26,11 +26,11 @@ const routes=readFileSync('src/pages/[...route].astro','utf8');
 assert.match(routes,/featureIcons=\[Camera,Stethoscope,PillBottle\]/);
 });
 
-test('German hero marketing copy is verbatim and preserves linebreaks',()=>{
+test('German hero copy keeps numbered steps and linebreaks without unverified claims',()=>{
 const s=readFileSync('src/i18n/index.ts','utf8');
-assert.ok(s.includes('BlutKompass – Deine kostenlose und DSGVO-konforme Gesundheits-App'));
+assert.ok(s.includes('BlutKompass – Deine Gesundheits-App für verständliche Laborwerte'));
 assert.ok(s.includes('Individuelle Supplementierungstipps bekommen.'));
-assert.ok(s.includes('Alles Made in Germany.'));
+assert.ok(s.includes('Medizinische Entscheidungen bitte mit einer Ärztin oder einem Arzt besprechen.'));
 const css=readFileSync('src/styles/global.css','utf8');assert.match(css,/\.hero-intro\s*\{\s*white-space:\s*pre-line/);
 });
 
