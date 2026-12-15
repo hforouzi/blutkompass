@@ -70,3 +70,11 @@ test('legal pages have accessible structured cards without changing legal sectio
  assert.match(css,/\.legal-document \.legal-section/);
  assert.match(css,/@media \(max-width: 760px\)/);
 });
+
+test('expanded DE EN ES Datenschutz discloses actual gateway, controller, consent, no zero storage and contractual blocker',()=>{
+const s=readFileSync('src/content/legal.ts','utf8');
+for(const v of ['Warnke Vitalstoffe GmbH','Rheinische Allee 4','info@warnke.de','ai.gateway.lovable.dev','openai/gpt-6-astra','180 Tagen','Art. 9 Abs. 2 lit. a DSGVO','Zustimmen','Ablehnen','LDI']) assert.ok(s.includes(v),v);
+const approvals=readFileSync('docs/APPROVALS.md','utf8');
+assert.match(approvals,/No Sensitive Data/);
+assert.match(approvals,/LEGAL_APPROVED: NO/);
+});
