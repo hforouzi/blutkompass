@@ -43,8 +43,8 @@ test('hero introduction supports strong tags and markdown bold safely',()=>{
 
 test('privacy policy explicitly discloses reported AI vendors and unknown retention rather than promising zero storage',()=>{
 const legal=readFileSync('src/content/legal.ts','utf8');
-for(const name of ['Lovable','OpenAI','Microsoft Azure AI Foundry','180 Tagen','30 Tage','Zustimmen / Ablehnen']) assert.ok(legal.includes(name),name);
-assert.ok(legal.includes('nicht die abschließend rechtlich freigegebene'));
+for(const name of ['Lovable','OpenAI','Microsoft Azure AI Foundry','180 Tagen','30 Tage','Zustimmen','Ablehnen']) assert.ok(legal.includes(name),name);
+assert.ok(legal.includes('noch nicht rechtsverbindlich freigegeben'));
 });
 test('German marketing must not claim verified GDPR compliance or zero storage',()=>{
 const copy=readFileSync('src/i18n/index.ts','utf8');
@@ -55,7 +55,7 @@ assert.doesNotMatch(de,/DSGVO-konform|ganz ohne Datenspeicher|Alles Made in Germ
 test('operator information is present across all legal locales without claiming AI subcontractors verified',()=>{
 const s=readFileSync('src/content/legal.ts','utf8');
 for(const v of ['Warnke Vitalstoffe GmbH','Rheinische Allee 4','50858','info@warnke.de','HRB 7076','DE307440820','Jutta Warnke','Lovable AI'])assert.ok(s.includes(v),v);
-assert.ok(s.includes('Ob und welche nachgelagerten Modellanbieter'));
+assert.ok(s.includes('Welche Rechtseinheit und technische Region'));
 });
 
 test('legal pages have accessible structured cards without changing legal section text',()=>{
@@ -69,4 +69,12 @@ test('legal pages have accessible structured cards without changing legal sectio
  assert.match(route,/\{text\}/);
  assert.match(css,/\.legal-document \.legal-section/);
  assert.match(css,/@media \(max-width: 760px\)/);
+});
+
+test('expanded DE EN ES Datenschutz discloses actual gateway, controller, consent, no zero storage and contractual blocker',()=>{
+const s=readFileSync('src/content/legal.ts','utf8');
+for(const v of ['Warnke Vitalstoffe GmbH','Rheinische Allee 4','info@warnke.de','ai.gateway.lovable.dev','openai/gpt-6-astra','180 Tagen','Art. 9 Abs. 2 lit. a DSGVO','Zustimmen','Ablehnen','ldi.nrw.de']) assert.ok(s.includes(v),v);
+const approvals=readFileSync('docs/APPROVALS.md','utf8');
+assert.match(approvals,/No Sensitive Data/);
+assert.match(approvals,/LEGAL_APPROVED: NO/);
 });

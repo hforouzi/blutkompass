@@ -19,3 +19,11 @@ These flags may only change after source-grounded review of operator details and
 - Legal review of actual Art. 6/9 grounds and rights contact.
 - Update App Store Connect Privacy Policy URL and privacy nutrition labels only after approved public deployment.
 - Do not flip any approval flags before evidence and legal sign-off.
+
+## 2026-12-15 material contract blocker — sensitive health data
+
+- Current general Lovable Terms section 'No Sensitive Data' forbids submitting sensitive data unless a plan or separate written agreement expressly permits it (https://lovable.dev/terms). App sends full lab reports / health data through Lovable AI Gateway. **Do not approve launch or resubmit App Review without confirming written permission that covers this actual use, DPA scope, and subprocessors.**
+- Verified iOS source requests model openai/gpt-6-astra through ai.gateway.lovable.dev. Do not describe OpenAI as merely hypothetical. Exact real provider/region and Microsoft Azure involvement still require Lovable production confirmation.
+- Confirm AI context logging, retention, server logs, and legacy storage contents/deletion before providing firm deletion periods.
+- Owner-supplied legal controller and contact are populated in all locale drafts. DPO appointment/contact applicability and independent legal signoff remain pending.
+- Keep LEGAL_APPROVED, PRIVACY_TECHNICAL_AUDIT, PRODUCTION_APPROVED as NO until verified.
