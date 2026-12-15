@@ -44,7 +44,7 @@ test('hero introduction supports strong tags and markdown bold safely',()=>{
 test('privacy policy explicitly discloses reported AI vendors and unknown retention rather than promising zero storage',()=>{
 const legal=readFileSync('src/content/legal.ts','utf8');
 for(const name of ['Lovable','OpenAI','Microsoft Azure AI Foundry','180 Tagen','30 Tage','Zustimmen / Ablehnen']) assert.ok(legal.includes(name),name);
-assert.ok(legal.includes('nicht die abschließend rechtlich freigegebene'));
+assert.ok(legal.includes('noch nicht rechtsverbindlich freigegeben'));
 });
 test('German marketing must not claim verified GDPR compliance or zero storage',()=>{
 const copy=readFileSync('src/i18n/index.ts','utf8');
